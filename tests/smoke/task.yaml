@@ -1,0 +1,13 @@
+summary: typescript-language-server installs and reports the expected version
+
+execute: |
+  command -v typescript-language-server | MATCH '^/snap/bin/typescript-language-server$'
+
+  # the reported version should be the one the snap was built from
+  version=$(snap list typescript-language-server | awk '$1 == "typescript-language-server" { print $2 }')
+  typescript-language-server --version | MATCH "^${version}\$"
+
+  typescript-language-server --help | MATCH '^  --stdio '
+
+  # it needs home to read workspace files
+  snap connections typescript-language-server | MATCH '^home +typescript-language-server:home +:home '

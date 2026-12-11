@@ -1,0 +1,9 @@
+summary: typescript-language-server answers LSP requests over stdio
+
+prepare: |
+  # install prettier for formatting test (typescript-language-server uses it for formatting)
+  apt-get update && apt-get install -y nodejs npm
+  npm install -g prettier
+
+execute: |
+  python3 "$SPREAD_PATH"/tests/lib/lsp-client.py "$WORKSPACE"
